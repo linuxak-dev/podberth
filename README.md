@@ -40,7 +40,7 @@ a agent na serveru nasadí služby jako Quadlety Podmanu za Caddy.
 
 ## 🚀 Rychlý start
 
-**1. Centrála** na čistém serveru s Rocky nebo RHEL 10 (jako root):
+**1. Centrála** na serveru s Rocky nebo RHEL 10 (jako root):
 
 ```bash
 curl -fsSL https://get.linuxak.com/podberth | sh
@@ -267,7 +267,7 @@ podberth server backup                              # záloha centrály teď
 
 ## 📥 Instalace centrály
 
-Na čistém serveru s **Rocky Linux** nebo **RHEL 10** jako root:
+Na serveru s **Rocky Linux** nebo **RHEL 10** jako root:
 
 ```bash
 curl -fsSL https://get.linuxak.com/podberth | sh
