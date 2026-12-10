@@ -336,6 +336,6 @@ make build-cli         # bin/podberth
 make build-linux       # CLI a agent pro linux/arm64
 ```
 
-Návrh a postup implementace: `.thoughts/shared/plans/2026-11-08-berth.md`.
+Návrh a postup implementace: `.thoughts/shared/plans/2026-11-08-podberth.md`.
 
 </details>
