@@ -93,7 +93,7 @@ podberth deploy production --tag 1a2b3c4d
 
 | | |
 |---|---|
-| 🔄 **Nasazení bez výpadku** | blue/green s kontrolou zdraví, automatický rollback, každý release jde vrátit jedním kliknutím |
+| 🔄 **Nasazení bez výpadku** | blue/green s kontrolou zdraví, migrace před přepnutím provozu, automatický rollback, každý release jde vrátit jedním kliknutím |
 | 🔐 **Tajné údaje v gitu** | šifrované `sops` a `age`, klíč na prostředí, šifruje centrála |
 | 🐘 **Databáze** | Postgres, MariaDB nebo MySQL v manifestu, zálohy na S3, obnova z dumpu, Adminer v prohlížeči |
 | 🖥️ **Provoz z prohlížeče** | log, terminál do kontejneru, správce souborů, ovládání služeb |
@@ -112,8 +112,17 @@ podberth deploy production --tag 1a2b3c4d
 - **Blue/green.** Nová verze naběhne vedle staré, projde kontrolou zdraví
   a teprve pak na ni Caddy přepne provoz. Služba, která dvě kopie vedle
   sebe nesnese, má `strategy: recreate`.
+- **Migrace jednou za nasazení.** Krok `release` spustí z nového image
+  migrace (nebo jiný příkaz) před startem nové verze. Stará verze mezitím
+  běží dál, a když krok selže, provoz na ní zůstane. Služby, které krok
+  potřebuje (vyhledávání, cache), se s `beforeRelease` spustí před ním.
 - **Automatický rollback.** Když nová verze po přepnutí spadne, PodBerth sám
   vrátí předchozí. Ručně jedním kliknutím nebo `podberth rollback`.
+- **Web, fronta a plánovač z jednoho image.** Služby se liší jen příkazem,
+  každá je samostatná jednotka s vlastním restartem, logem a limity.
+  `sharedVolumes` jim dá společné soubory a `stopTimeout` čas, aby
+  rozpracovaná úloha při nasazení doběhla. Vzor pro Laravel:
+  `podberth example laravel`.
 - **Z jakéhokoli CI.** V GitHub Actions, GitLab CI i jinde stačí stáhnout
   CLI z centrály a pustit `podberth build` a `podberth deploy` s nasazovacím
   tokenem. Pro Gitea Actions je připravený sdílený workflow. Průběh je
@@ -143,7 +152,7 @@ podberth deploy production --tag 1a2b3c4d
   uživatele jen pro čtení. Typ databáze pod daty změnit nejde, nasazení
   takovou změnu odmítne.
 - **Zálohy na S3** podle cronu s retencí, volitelně i před nasazením,
-  které databázi mění. Běží i bez centrály.
+  které databázi mění nebo spouští krok release s migracemi. Běží i bez centrály.
 - **Obnova** ze zálohy nebo nahraného dumpu. Postgres obnovuje v jedné
   transakci, takže vadný dump databázi nepoškodí. MariaDB a MySQL to
   neumí, PodBerth proto před obnovou sám udělá zálohu. Velké dumpy se
