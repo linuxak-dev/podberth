@@ -12,9 +12,10 @@ Nasazení bez výpadku, databáze se zálohami, monitoring a registr image
 na serverech, které máte pod kontrolou.
 
 [![Vydání](https://img.shields.io/github/v/release/linuxak-dev/podberth?label=vyd%C3%A1n%C3%AD&color=2563eb)](https://github.com/linuxak-dev/podberth/releases/latest)
-![Platforma](https://img.shields.io/badge/Rocky%20%7C%20RHEL-10-10b981)
+![Platforma](https://img.shields.io/badge/rodina%20RHEL-10-10b981)
 ![Podman](https://img.shields.io/badge/Podman-Quadlety-892ca0)
 ![Caddy](https://img.shields.io/badge/HTTPS-Caddy-1f88c0)
+[![Licence](https://img.shields.io/badge/licence-freeware-64748b)](LICENSE)
 
 [Web](https://linuxak.com/podberth) ·
 [Dokumentace](https://linuxak.com/podberth/docs) ·
@@ -22,6 +23,7 @@ na serverech, které máte pod kontrolou.
 [Co PodBerth umí](#-co-podberth-umí) ·
 [CLI](#-cli) ·
 [Instalace](#-instalace-centrály) ·
+[Licence](#-licence) ·
 [Vydání](https://github.com/linuxak-dev/podberth/releases)
 
 </div>
@@ -40,7 +42,8 @@ a agent na serveru nasadí služby jako Quadlety Podmanu za Caddy.
 
 ## 🚀 Rychlý start
 
-**1. Centrála** na serveru s Rocky nebo RHEL 10 (jako root):
+**1. Centrála** na serveru se systémem rodiny RHEL 10, x86_64 nebo arm64
+(jako root):
 
 ```bash
 curl -fsSL https://get.linuxak.com/podberth | sh
@@ -266,7 +269,7 @@ podberth files get staging web:data/export backup.tar               # stažení 
 ```bash
 podberth monitoring alerts                          # aktivní alerty
 podberth monitoring silence --alert DiskSkoroPlny --for 2h --node web1
-podberth server update --version 0.7.4              # aktualizace centrály
+podberth server update --version 0.13.0             # aktualizace centrály
 podberth server firewall --open 20202/tcp           # jeden veřejný port
 podberth server domain --domain podberth.example.com --cert letsencrypt
 podberth server backup                              # záloha centrály teď
@@ -276,7 +279,15 @@ podberth server backup                              # záloha centrály teď
 
 ## 📥 Instalace centrály
 
-Na serveru s **Rocky Linux** nebo **RHEL 10** jako root:
+| Co | Požadavek |
+|---|---|
+| Systém | rodina RHEL 10, testováno na Rocky Linux 10 a AlmaLinux 10. Fedora a Oracle Linux podporované nejsou |
+| Architektura | x86_64 nebo arm64 |
+| Přístup | root na centrále, uživatel s bezobslužným `sudo` na dalších serverech |
+| Síť | porty 80 a 443 pro Let's Encrypt, 51820/udp pro WireGuard dalších serverů |
+
+Podrobnosti jsou v [dokumentaci instalace](https://linuxak.com/podberth/docs/instalace).
+Instalace se spouští jako root:
 
 ```bash
 curl -fsSL https://get.linuxak.com/podberth | sh
@@ -325,26 +336,10 @@ na [GitHub Releases](https://github.com/linuxak-dev/podberth/releases).
   a spouští zálohy. Rozhoduje sám, centrála mu jen posílá popis releasu.
 - **Caddy** obsluhuje HTTPS a routy všech prostředí na serveru.
 
----
+## 📄 Licence
 
-<details>
-<summary><b>Pro vývojáře PodBerthu</b></summary>
-
-| Část | Co to je |
-|---|---|
-| `app/api` | API centrály (jádro Plinth), CLI `podberth`, agent `podberth-agent` |
-| `app/spa` | webové rozhraní centrály |
-| `caddy` | build Caddy s modulem Cloudflare (vlastní vydání `caddy-<verze>`) |
-| `examples/hello` | testovací aplikace |
-| `dev/stack` | lokální Gitea, runner a zot pro vývoj |
-
-```bash
-make stack-up          # lokální Gitea a zot
-make test              # testy a kontroly
-make build-cli         # bin/podberth
-make build-linux       # CLI a agent pro linux/arm64
-```
-
-Návrh a postup implementace: `.thoughts/shared/plans/2026-11-08-podberth.md`.
-
-</details>
+PodBerth je freeware: zdarma i pro komerční použití a na libovolném počtu serverů.
+Zdrojový kód veřejný není. Nesmíte PodBerth prodávat, šířit pod jiným jménem
+ani nabízet jako hostovanou službu. Platí
+[Licence PodBerth 1.0](LICENSE), licence použitých knihoven jsou u každého
+[vydání](https://github.com/linuxak-dev/podberth/releases).
