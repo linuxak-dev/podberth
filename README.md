@@ -269,7 +269,7 @@ podberth files get staging web:data/export backup.tar               # stažení 
 ```bash
 podberth monitoring alerts                          # aktivní alerty
 podberth monitoring silence --alert DiskSkoroPlny --for 2h --node web1
-podberth server update --version 0.13.0             # aktualizace centrály
+podberth server update --version 0.14.0             # aktualizace centrály
 podberth server firewall --open 20202/tcp           # jeden veřejný port
 podberth server domain --domain podberth.example.com --cert letsencrypt
 podberth server backup                              # záloha centrály teď
