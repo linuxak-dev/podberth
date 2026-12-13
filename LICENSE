@@ -1,0 +1,67 @@
+Licence PodBerth 1.0
+
+Copyright (c) 2026 Linuxák s.r.o.
+
+1. Co licence pokrývá
+Licence platí pro program PodBerth: centrálu, příkaz podberth, agenta,
+instalační skript, image podberth-api a dokumentaci (dále „Software“).
+Stažením, instalací nebo používáním Softwaru s ní souhlasíte.
+
+2. Co smíte
+Firma Linuxák s.r.o. vám bezplatně dává nevýhradní a územně neomezené právo:
+a) Software instalovat a používat na libovolném počtu serverů, pro soukromé
+   i komerční účely,
+b) provozovat na něm vlastní aplikace i aplikace svých zákazníků a účtovat si
+   za jejich vývoj, nasazení, hosting a správu,
+c) účtovat si za instalaci, nastavení a podporu Softwaru na serveru zákazníka,
+d) pořizovat si kopie Softwaru pro svou potřebu, pro zálohování a pro
+   sestavení svých aplikací (CI),
+e) předávat nezměněné kopie Softwaru dál, bezplatně a s touto licencí.
+
+3. Co nesmíte
+Bez písemného souhlasu firmy Linuxák s.r.o. nesmíte:
+a) prodávat nebo pronajímat Software samotný,
+b) nabízet třetím osobám přístup k Softwaru jako hostovanou službu, ve které
+   si sami spravují vlastní servery nebo nasazují vlastní aplikace,
+c) šířit Software pod jiným jménem nebo upravené kopie Softwaru,
+d) odstraňovat údaje o autorských právech a této licenci,
+e) používat jméno a logo PodBerth pro vlastní produkt nebo službu. Pravdivě
+   uvést, že PodBerth používáte, smíte.
+Písmeno b) nebrání tomu, aby váš zákazník dostal přístup k prostředí svých
+vlastních aplikací, které mu spravujete. Písmeno a) nebrání odměně za služby
+podle bodu 2 písm. b) a c).
+Práva, která vám dává zákon a nejde je smlouvou vyloučit, zůstávají zachovaná.
+
+4. Vaše data a aplikace
+Aplikace, data a nastavení, které na Softwaru provozujete, zůstávají vaše.
+
+5. Hlášení instalace
+Centrála jednou denně odesílá anonymní hlášení: náhodné ID instalace, verzi,
+architekturu a počet serverů. Vypnete ho příkazem
+„podberth server telemetry --off“. Podrobnosti:
+https://linuxak.com/podberth/docs/telemetrie
+
+6. Součásti třetích stran
+Software obsahuje knihovny třetích stran pod jejich vlastními licencemi. Jejich
+seznam a texty jsou v souboru THIRD_PARTY_LICENSES.txt a mají pro tyto součásti
+přednost před touto licencí.
+
+7. Bez záruky
+Software se poskytuje zdarma a tak, jak je, bez jakékoli záruky, zejména bez
+záruky vhodnosti pro určitý účel a bezchybnosti.
+
+8. Odpovědnost
+V rozsahu, který připouští zákon, firma Linuxák s.r.o. neodpovídá za škodu vzniklou
+používáním Softwaru nebo nemožností ho používat, včetně ztráty dat a ušlého
+zisku. Za zálohování svých dat odpovídáte vy.
+
+9. Ukončení
+Porušíte-li licenci a nenapravíte to do 30 dnů od písemného upozornění, vaše
+práva z ní zanikají a Software musíte přestat používat.
+
+10. Nové verze
+Nová verze Softwaru může mít jinou licenci. Pro verzi, kterou už máte, platí
+dál licence, se kterou jste ji získali.
+
+11. Rozhodné právo
+Licence se řídí právem České republiky.
