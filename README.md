@@ -37,8 +37,8 @@ a agent na serveru nasadí služby jako Quadlety Podmanu za Caddy.
 
 > [!TIP]
 > Aplikace na PodBerthu nezávisí. Služby běží jako systémové jednotky
-> Podmanu, takže když centrála zrovna neběží, aplikace, zálohy i HTTPS
-> jedou dál.
+> Podmanu, takže když správa PodBerthu zrovna neběží, aplikace, zálohy
+> i HTTPS jedou dál.
 
 ## 🚀 Rychlý start
 
@@ -102,6 +102,7 @@ podberth deploy production --tag 1a2b3c4d
 | 🖥️ **Provoz z prohlížeče** | log, terminál do kontejneru, správce souborů, ovládání služeb |
 | 📈 **Monitoring a alerty** | grafy serverů a služeb, logy, alerty e-mailem a do Telegramu |
 | 🌐 **Víc serverů** | připojení přes SSH jedním formulářem, WireGuard a mTLS |
+| 🔀 **Jedna veřejná adresa** | servery za routerem obslouží centrála: podle domény jim předá provoz a vydá certifikáty, bez vlastního nginx nebo HAProxy |
 | 📦 **Registr image** | vestavěný zot s uživateli, retencí a skenem zranitelností |
 | 🛡️ **Bezpečnost** | rootless Podman bez capabilities, audit, role a přístupy po prostředích |
 | ♻️ **Centrála se stará sama** | instalace jedním příkazem, aktualizace bez výpadku, noční šifrovaná záloha |
@@ -198,6 +199,12 @@ podberth deploy production --tag 1a2b3c4d
 - Vzdálený server se připojí formulářem v UI. PodBerth na něj přes SSH
   nainstaluje agenta, Podman i Caddy a spojí ho s centrálou přes
   WireGuard a mTLS.
+- **Síť s jednou veřejnou adresou.** Router pošle porty 80 a 443 na
+  centrálu a ta předává provoz serverům s lokální adresou podle domény.
+  Domény převezme z nasazených prostředí, certifikáty vydá sama a aplikace
+  dostane skutečnou adresu návštěvníka.
+- Název, adresu i přihlášení serveru jde kdykoli změnit, grafy a logy po
+  přejmenování navazují.
 - Přehled serverů s využitím zdrojů, aktualizace agentů a Caddy, rotace
   SSH klíčů jedním tlačítkem.
 - Přístupy k registrům, tokeny DNS a cíle S3 se samy rozešlou na všechny
@@ -269,7 +276,7 @@ podberth files get staging web:data/export backup.tar               # stažení 
 ```bash
 podberth monitoring alerts                          # aktivní alerty
 podberth monitoring silence --alert DiskSkoroPlny --for 2h --node web1
-podberth server update --version 0.14.1             # aktualizace centrály
+podberth server update --version 0.15.0             # aktualizace centrály
 podberth server firewall --open 20202/tcp           # jeden veřejný port
 podberth server domain --domain podberth.example.com --cert letsencrypt
 podberth server backup                              # záloha centrály teď
@@ -334,7 +341,8 @@ na [GitHub Releases](https://github.com/linuxak-dev/podberth/releases).
   běží v ní webové rozhraní.
 - **Agent** na každém serveru nasazuje služby, sbírá metriky a logy
   a spouští zálohy. Rozhoduje sám, centrála mu jen posílá popis releasu.
-- **Caddy** obsluhuje HTTPS a routy všech prostředí na serveru.
+- **Caddy** obsluhuje HTTPS a routy všech prostředí na serveru. Caddy
+  centrály může být vstupem i pro ostatní servery.
 
 ## 📄 Licence
 
