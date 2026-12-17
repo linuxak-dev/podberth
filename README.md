@@ -133,8 +133,12 @@ podberth deploy production --tag 1a2b3c4d
   živě vidět v terminálu i v UI.
 - **HTTPS a DNS samo.** Let's Encrypt nebo Cloudflare DNS (i pro servery
   na soukromé adrese), záznamy A u Cloudflare se založí při nasazení.
-  Routy umí přesměrování, kanonickou doménu, cesty, omezení na adresy,
-  Basic Auth i `noindex`.
+  Návštěvníci dostanou HTTP/3. Routy umí přesměrování, kanonickou doménu,
+  cesty, omezení na adresy, Basic Auth i `noindex`.
+- **Šifrovaně až do aplikace.** S `upstreamProtocol: https` mluví Caddy
+  s aplikací přes TLS a ověřuje certifikát, který PodBerth službě vydá,
+  pro zákazníky, kteří chtějí HTTPS i v kontejneru. Bez TLS jde
+  zrychlit spojení k aplikaci přes HTTP/2 (`h2c`).
 - **Nejen web.** Veřejné TCP porty (třeba SSH Gitey), zařízení hostitele
   (`/dev/fuse` pro buildah) a limity CPU a paměti. Na firewallu se
   otevírají jen jednotlivé porty, nikdy rozsah do zásoby.
@@ -199,8 +203,8 @@ podberth deploy production --tag 1a2b3c4d
 - Vzdálený server se připojí formulářem v UI. PodBerth na něj přes SSH
   nainstaluje agenta, Podman i Caddy a spojí ho s centrálou přes
   WireGuard a mTLS.
-- **Síť s jednou veřejnou adresou.** Router pošle porty 80 a 443 na
-  centrálu a ta předává provoz serverům s lokální adresou podle domény.
+- **Síť s jednou veřejnou adresou.** Router pošle porty 80 a 443 (TCP
+  i UDP pro HTTP/3) na centrálu a ta předává provoz serverům s lokální adresou podle domény.
   Domény převezme z nasazených prostředí, certifikáty vydá sama a aplikace
   dostane skutečnou adresu návštěvníka.
 - Název, adresu i přihlášení serveru jde kdykoli změnit, grafy a logy po
@@ -276,7 +280,7 @@ podberth files get staging web:data/export backup.tar               # stažení 
 ```bash
 podberth monitoring alerts                          # aktivní alerty
 podberth monitoring silence --alert DiskSkoroPlny --for 2h --node web1
-podberth server update --version 0.17.0             # aktualizace centrály
+podberth server update --version 0.17.1             # aktualizace centrály
 podberth server firewall --open 20202/tcp           # jeden veřejný port
 podberth server domain --domain podberth.example.com --cert letsencrypt
 podberth server backup                              # záloha centrály teď
@@ -291,7 +295,7 @@ podberth server backup                              # záloha centrály teď
 | Systém | rodina RHEL 10, testováno na Rocky Linux 10 a AlmaLinux 10. Fedora a Oracle Linux podporované nejsou |
 | Architektura | x86_64 nebo arm64 |
 | Přístup | root na centrále, uživatel s bezobslužným `sudo` na dalších serverech |
-| Síť | porty 80 a 443 pro Let's Encrypt, 51820/udp pro WireGuard dalších serverů |
+| Síť | porty 80/tcp a 443/tcp pro Let's Encrypt, 443/udp pro HTTP/3, 51820/udp pro WireGuard dalších serverů |
 
 Podrobnosti jsou v [dokumentaci instalace](https://linuxak.com/podberth/docs/instalace).
 Instalace se spouští jako root:
